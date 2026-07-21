@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Guoliang Packaging â€?Professional fruit packaging solutions. Kraft paper fruit trays, plastic fruit trays, fruit foam nets, biodegradable strawberry trays, sushi boxes, and more.">
+  <meta name="description" content="Guoliang Packaging éˆ¥?Professional fruit packaging solutions. Kraft paper fruit trays, plastic fruit trays, fruit foam nets, biodegradable strawberry trays, sushi boxes, and more.">
   <title>Guoliang Packaging | Professional Fruit Packaging Solutions</title>
 
   <!-- Bootstrap 5 CSS -->
@@ -81,6 +81,23 @@
     .dropdown-item:hover,
     .dropdown-item.active {
       background: var(--green-light); color: var(--green-dark);
+    }
+    .dropdown-submenu { position: relative; }
+    .dropdown-submenu > .dropdown-menu {
+      top: -8px; left: 100%; margin-top: 0; margin-left: 0; border-radius: 10px;
+    }
+    .dropdown-submenu > .dropdown-item::after {
+      content: "\F285"; font-family: "bootstrap-icons"; font-size: 10px;
+      margin-left: auto; padding-left: 16px;
+    }
+    @media (min-width: 992px) { .dropdown-submenu:hover > .dropdown-menu { display: block; } }
+    @media (max-width: 991.98px) {
+      .dropdown-submenu > .dropdown-menu {
+        position: static; border: none; box-shadow: none;
+        padding-left: 16px; margin-top: 0; border-radius: 0; background: transparent;
+      }
+      .dropdown-submenu > .dropdown-item { padding-left: 32px; }
+      .dropdown-submenu > .dropdown-menu .dropdown-item { padding-left: 40px; }
     }
     .navbar-toggler { border: none; padding: 6px 10px; }
     .navbar-toggler:focus { box-shadow: none; }
