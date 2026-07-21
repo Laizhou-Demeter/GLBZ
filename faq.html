@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guoliang Packaging FAQ - Common questions about our fruit packaging products, ordering, shipping, and custom solutions.">
+  <title>FAQ - Guoliang Packaging</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* ========== Design Tokens ========== */
+    :root {
+      --green:        #2E8B57;
+      --green-dark:   #1F6B43;
+      --green-light:  #EAF5EE;
+      --orange:       #F28C28;
+      --orange-dark:  #D4781A;
+      --orange-light: #FFF7ED;
+      --gray-50:      #F9FAFB;
+      --gray-100:     #F3F4F6;
+      --gray-200:     #E5E7EB;
+      --gray-600:     #6B7280;
+      --gray-800:     #1F2937;
+      --gray-900:     #111827;
+      --nav-height:   88px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--gray-800);
+      line-height: 1.72;
+      padding-top: var(--nav-height);
+      background: #fff;
+    }
+    .goog-te-banner-frame{display:none!important}body{top:0!important}
+
+    h1, h2, h3, h4, h5, h6 { font-weight: 700; color: var(--gray-900); }
+    a { text-decoration: none; transition: color 0.2s, opacity 0.2s; }
+
+    /* ========== Navbar ========== */
+    .navbar {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      min-height: var(--nav-height);
+    }
+    .navbar-brand { display: flex; align-items: center; gap: 8px; }
+    .navbar-brand img {
+      height: 80px; width: auto;
+      mix-blend-mode: multiply;
+      background: transparent;
+    }
+    .navbar-brand .brand-sub {
+      font-size: 11px; font-weight: 600; color: var(--gray-600);
+      line-height: 1.3; max-width: 200px;
+    }
+    .navbar .nav-link {
+      color: var(--gray-800) !important; font-size: 14px; font-weight: 500;
+      padding: 8px 14px !important; transition: color 0.2s;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active { color: var(--green) !important; }
+    .navbar .dropdown-toggle.active { color: var(--green) !important; }
+
+    .dropdown-menu {
+      border: 1px solid var(--gray-200); border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 8px 0; margin-top: 6px;
+    }
+    .dropdown-item {
+      font-size: 14px; font-weight: 500; padding: 8px 20px;
+      color: var(--gray-800); transition: all 0.15s;
+    }
+    .dropdown-item:hover,
+    .dropdown-item.active {
+      background: var(--green-light); color: var(--green-dark);
+    }
+    .navbar-toggler { border: none; padding: 6px 10px; }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ========== Page Header ========== */
+    .page-header {
+      background: #F7F9F5;
+      text-align: center;
+      padding: 60px 20px 48px;
+      border-bottom: 1px solid var(--gray-200);
+      position: relative;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--orange));
+    }
+    .page-header h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800; color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+    .page-header .page-subtitle {
+      font-size: 15px; color: var(--gray-600); margin-top: 6px;
+    }
+    .page-header .breadcrumb-nav {
+      font-size: 13px; color: var(--gray-600);
+    }
+    .page-header .breadcrumb-nav a { color: var(--green); }
+    .page-header .breadcrumb-nav a:hover { color: var(--green-dark); }
+
+    /* ========== Accordion ========== */
+    .accordion-wrapper {
+      max-width: 860px; margin: 0 auto;
+    }
+
+    .accordion .accordion-item {
+      border: 1px solid var(--gray-200);
+      border-radius: 12px !important;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .accordion .accordion-item:first-of-type { border-radius: 12px !important; }
+    .accordion .accordion-item:last-of-type { border-radius: 12px !important; }
+
+    .accordion .accordion-button {
+      font-size: 16px; font-weight: 600;
+      color: var(--gray-800);
+      background: #fff;
+      padding: 18px 22px;
+      box-shadow: none !important;
+      transition: color 0.2s, background 0.2s;
+    }
+    .accordion .accordion-button:not(.collapsed) {
+      color: var(--green-dark);
+      background: var(--green-light);
+    }
+    .accordion .accordion-button::after {
+      transition: transform 0.3s;
+    }
+    .accordion .accordion-button:not(.collapsed)::after {
+    }
+    .accordion .accordion-button:focus {
+      border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,139,87,0.15);
+    }
+
+    .accordion .accordion-body {
+      font-size: 14px; color: var(--gray-600); line-height: 1.85;
+      padding: 8px 22px 20px;
+    }
+    .accordion .accordion-body .qa-number {
+      display: inline-block;
+      font-size: 11px; font-weight: 700;
+      background: var(--green); color: #fff;
+      width: 24px; height: 24px; border-radius: 6px;
+      text-align: center; line-height: 24px;
+      margin-right: 8px; vertical-align: middle;
+    }
+
+    /* ========== Footer ========== */
+    .footer {
+      background: var(--gray-900); color: rgba(255,255,255,0.65);
+      font-size: 13px;
+    }
+    .footer h5 {
+      color: #fff; font-size: 15px; font-weight: 700;
+      margin-bottom: 16px; padding-bottom: 10px; position: relative;
+    }
+    .footer h5::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 28px; height: 2px; background: var(--green);
+    }
+    .footer .f-brand { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .footer .f-brand span { color: var(--orange); }
+    .footer .f-desc { font-size: 13px; line-height: 1.8; max-width: 300px; }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 9px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.55); font-size: 13px; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--green); padding-left: 4px; }
+    .footer .contact-info { list-style: none; padding: 0; margin: 0; }
+    .footer .contact-info li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+    .footer .contact-info i { color: var(--green); font-size: 15px; margin-top: 2px; }
+    .social-icons { display: flex; gap: 10px; margin-top: 14px; }
+    .social-icons a {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55); font-size: 15px; transition: all 0.3s;
+    }
+    .social-icons a:hover { background: var(--green); border-color: var(--green); color: #fff; }
+    .footer .f-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 18px; margin-top: 32px;
+      font-size: 12px; color: rgba(255,255,255,0.35); text-align: center;
+    }
+
+    @media (max-width: 991.98px) {
+      .page-header { padding: 50px 16px 40px; }
+    }
+    @media (max-width: 767.98px) {
+      :root { --nav-height: 60px; }
+      .page-header { padding: 40px 14px 32px; }
+      .page-header h1 { font-size: 22px; }
+      .accordion .accordion-button { font-size: 15px; padding: 16px 18px; }
+      .accordion .accordion-body { padding: 8px 18px 18px; }
+    }
+  </style>
+
+  <script>
+  function googleTranslateElementInit(){
+    new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,zh-CN,es,fr,de,ja,ko,pt,ar,ru',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:true},'google_translate_element');
+  }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<body>
+
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/He97e017798fd4f2fa101557d0607aabfk.jpg"
+             alt="Guoliang Packaging Logo" loading="eager">
+        <span class="brand-sub d-none d-sm-inline">LAIZHOU GUOLIANG<br>PACKING PRODUCTS CO., LTD</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              About Us
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about-overview.html">Company Overview</a></li>
+              <li><a class="dropdown-item" href="about-history.html">Our History</a></li>
+              <li><a class="dropdown-item" href="about-values.html">Our Values</a></li>
+              <li><a class="dropdown-item" href="why-choose-us.html">Why Choose Us</a></li>
+              <li><a class="dropdown-item active" href="faq.html">FAQ</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Products
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-submenu">
+                <a class="dropdown-item" href="fruit-package.html">Fruit Packaging</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="kraft-paper-fruit-tray.html">Kraft Paper Fruit Tray</a></li>
+                  <li><a class="dropdown-item" href="pp-pet-fruit-tray.html">PP/PET Fruit Tray</a></li>
+                  <li><a class="dropdown-item" href="biodegradable-foam-net.html">Biodegradable / EPE Foam Net</a></li>
+                  <li><a class="dropdown-item" href="biodegradable-fruit-tray.html">Biodegradable Fruit Tray</a></li>
+                </ul>
+              </li>
+              <li class="dropdown-submenu">
+                <a class="dropdown-item" href="food-package.html">Food Packaging</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="pp-pet-fresh-tray.html">PP/PET Fresh Tray</a></li>
+                  <li><a class="dropdown-item" href="ps-foam-tray.html">PS Foam Tray</a></li>
+                  <li><a class="dropdown-item" href="plastic-oyster-tray.html">Plastic Oyster Tray</a></li>
+                  <li><a class="dropdown-item" href="hinged-lid-pet-container.html">Hinged Lid PET Container</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html">Certificates &amp; Exhibitions</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li><li class="nav-item ms-3 ms-lg-4 d-flex align-items-center"><div id="google_translate_element"></div></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== Page Header ========== -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Frequently Asked Questions</h1>
+      <p class="page-subtitle">Common questions about our products and services</p>
+      <div class="breadcrumb-nav">
+        <a href="index.html">Home</a> &rsaquo; About Us &rsaquo; <span>FAQ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ Accordion ========== -->
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="accordion-wrapper">
+
+        <!-- Bootstrap 5 Accordion -->
+        <div class="accordion" id="faqAccordion">
+
+          <!-- Q1 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                <span class="qa-number">1</span> What material are kraft paper fruit trays made of? Are they waterproof?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Our kraft paper fruit trays are made from food-grade virgin kraft paper. For
+                applications requiring moisture resistance, we can apply a grease-proof and
+                water-resistant coating to the surface. Standard trays are designed for dry
+                produce; coated versions are available for fruits that release moisture.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                <span class="qa-number">2</span> Can plastic trays be customized in color and size?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes, we support full customization of plastic trays including color, grammage
+                (weight), dimensions, and cavity configurations. Whether you need clear PET trays
+                for retail display or colored trays for brand differentiation, our in-house mold
+                development team can accommodate your requirements.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                <span class="qa-number">3</span> What specifications are available for fruit foam net sleeves?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Our standard foam net sleeves come in white, red, black, and several other colors.
+                We can customize the diameter, length, and thickness to suit different fruit sizes.
+                Common diameters range from 60 mm to 120 mm. Custom color matching is also available
+                for large-volume orders.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                <span class="qa-number">4</span> What is the minimum order quantity (MOQ)?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                MOQ depends on the specific product and is influenced by many factors.
+                Please contact our sales team with your requirements, and we will
+                provide a tailored quotation based on your needs.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                <span class="qa-number">5</span> Can I get free samples?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We can provide existing stock samples free of charge. Express shipping costs are
+                typically borne by the buyer (freight collect). For custom-designed samples
+                requiring new mold development, a sample fee may apply, which can be refunded
+                against your first bulk order. Please discuss your needs with our team.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                <span class="qa-number">6</span> How are products packaged and shipped?
+              </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Packaging methods vary by product type and are fully customizable based on
+                customer requirements. Common options include corrugated cartons, woven bags,
+                and plastic bags. We tailor the packaging solution to ensure safe transport
+                for each specific product.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q7 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                <span class="qa-number">7</span> What payment terms do you accept?
+              </button>
+            </h2>
+            <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Our standard payment terms are T/T (telegraphic transfer), typically with a 50%
+                deposit to confirm the order and the 50% balance before arrival at the destination
+                port. For certain regions and established partnerships, we also accept L/C (letter
+                of credit) at sight. Please discuss payment options with our sales team.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q8 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                <span class="qa-number">8</span> Do your products meet international export standards?
+              </button>
+            </h2>
+            <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes. Our products have passed SGS testing and comply with EU food contact
+                regulations as well as U.S. FDA standards for food-grade packaging materials.
+                We can provide relevant test reports and compliance certificates upon request.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q9 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">
+                <span class="qa-number">9</span> How long does production and delivery take?
+              </button>
+            </h2>
+            <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Assuming no other orders are in the production queue: for samples, the lead
+                time is approximately 7 to 10 days. For bulk production, the delivery time
+                is 20 to 30 days from receipt of the deposit payment. We will provide a
+                detailed timeline with your quotation.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q10 -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">
+                <span class="qa-number">10</span> Can you print our logo on the packaging?
+              </button>
+            </h2>
+            <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Absolutely. We offer logo and branding printing on kraft paper trays, plastic
+                trays, and carton packaging. Printing methods include flexographic printing and
+                hot stamping. Please provide your artwork files (AI/PDF format preferred), and
+                our design team will prepare a proof for your approval before production.
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /#faqAccordion -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="f-brand">Guoliang<span>Packaging</span></div>
+          <p class="f-desc">
+            Laizhou Guoliang Packing Products Co., Ltd. &mdash; your trusted partner for fruit
+            packaging solutions. Food-grade materials, precision manufacturing, and a commitment
+            to sustainability.
+          </p>
+          <div class="social-icons">
+            <a href="contact.html" title="WeChat"><i class="bi bi-wechat"></i></a>
+            <a href="#" title="Email"><i class="bi bi-envelope-fill"></i></a>
+            <a href="#" title="Phone"><i class="bi bi-telephone-fill"></i></a>
+            <a href="#" title="Location"><i class="bi bi-geo-alt-fill"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-overview.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="news.html">News</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Product Range</h5>
+          <ul class="footer-links">
+            <li><a href="kraft-paper-fruit-tray.html">Kraft Paper Fruit Trays</a></li>
+            <li><a href="pp-pet-fruit-tray.html">Plastic Fruit Trays</a></li>
+            <li><a href="biodegradable-foam-net.html">Fruit Foam Net Sleeves</a></li>
+            <li><a href="biodegradable-fruit-tray.html">Biodegradable Strawberry Trays</a></li>
+            <li><a href="hinged-lid-pet-container.html">Foam / PET Sushi Boxes</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Contact Us</h5>
+          <ul class="contact-info">
+            <li>
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>HUTOUYA INDUSTRIAL PARK LAIZHOU CITY SHANDONG CHINA</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone-fill"></i>
+              <span>+86-0535-2371006</span>
+            </li>
+            <li>
+              <i class="bi bi-envelope-fill"></i>
+              <span>glbz003@gl-bz.com</span>
+            </li>
+            <li>
+              <i class="bi bi-clock-fill"></i>
+              <span>Mon &ndash; Sat, 8:00 AM &ndash; 6:00 PM (CST)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="f-bottom">
+        &copy; 2025 Laizhou Guoliang Packing Products Co., Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var navCollapse = document.getElementById('nav');
+      
+      document.querySelectorAll('.dropdown-submenu > .dropdown-item').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (window.innerWidth < 992) {
+            e.preventDefault();
+            e.stopPropagation();
+            var subMenu = this.nextElementSibling;
+            if (subMenu && subMenu.classList.contains('dropdown-menu')) {
+              subMenu.classList.toggle('show');
+            }
+          }
+        });
+      });
+      document.querySelectorAll('.navbar .nav-link, .navbar .dropdown-item').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth < 992 && navCollapse.classList.contains('show')) {
+            var bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+            if (bsCollapse) bsCollapse.hide();
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
+/script>
+
+</body>
+</html>

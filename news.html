@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guoliang Packaging News Center - Latest updates, exhibition news, product launches, and industry insights.">
+  <title>News - Guoliang Packaging</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{--green:#2E8B57;--green-dark:#1F6B43;--green-light:#EAF5EE;--orange:#F28C28;--orange-dark:#D4781A;--orange-light:#FFF7ED;--gray-50:#F9FAFB;--gray-100:#F3F4F6;--gray-200:#E5E7EB;--gray-600:#6B7280;--gray-800:#1F2937;--gray-900:#111827;--nav-height:88px}
+    *,*::before,*::after{box-sizing:border-box}
+    body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;color:var(--gray-800);line-height:1.72;padding-top:var(--nav-height);
+    .goog-te-banner-frame{display:none!important}body{top:0!important}
+    h1,h2,h3,h4,h5,h6{font-weight:700;color:var(--gray-900)}
+    a{text-decoration:none;transition:color .2s}
+
+    .navbar{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 4px rgba(0,0,0,.06);min-height:var(--nav-height)}
+    .navbar-brand{display:flex;align-items:center;gap:8px}
+    .navbar-brand img{height:80px;width:auto;mix-blend-mode:multiply;background:transparent}
+    .navbar-brand .brand-sub{font-size:11px;font-weight:600;color:var(--gray-600);line-height:1.3;max-width:200px}
+    .navbar .nav-link{color:var(--gray-800)!important;font-size:14px;font-weight:500;padding:8px 14px!important;transition:color .2s}
+    .navbar .nav-link:hover,.navbar .nav-link.active{color:var(--green)!important}
+    .navbar .dropdown-toggle.active{color:var(--green)!important}
+    .dropdown-menu{border:1px solid var(--gray-200);border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.08);padding:8px 0;margin-top:6px}
+    .dropdown-item{font-size:14px;font-weight:500;padding:8px 20px;color:var(--gray-800);transition:all .15s}
+    .dropdown-item:hover,.dropdown-item.active{background:var(--green-light);color:var(--green-dark)}
+    .dropdown-submenu{position:relative}
+    .dropdown-submenu>.dropdown-menu{top:-8px;left:100%;margin-top:0;margin-left:0;border-radius:10px}
+    .dropdown-submenu>.dropdown-item::after{content:"\F285";font-family:"bootstrap-icons";font-size:10px;margin-left:auto;padding-left:16px}
+    @media(min-width:992px){.dropdown-submenu:hover>.dropdown-menu{display:block}}
+    @media(max-width:991.98px){.dropdown-submenu>.dropdown-menu{position:static;border:none;box-shadow:none;padding-left:16px;margin-top:0;border-radius:0;background:transparent}.dropdown-submenu>.dropdown-item{padding-left:32px}.dropdown-submenu>.dropdown-menu .dropdown-item{padding-left:40px}}
+    .navbar-toggler{border:none;padding:6px 10px}.navbar-toggler:focus{box-shadow:none}
+
+    .page-header{background:#F7F9F5;text-align:center;padding:60px 20px 48px;border-bottom:1px solid var(--gray-200);position:relative}
+    .page-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--orange))}
+    .page-header h1{font-size:clamp(26px,4.5vw,40px);font-weight:800;margin-bottom:8px}
+    .page-header .sub{font-size:16px;color:var(--gray-600)}
+
+    .news-list{background:var(--gray-50)}
+    .news-item{display:flex;gap:24px;padding:32px 0;border-bottom:1px solid var(--gray-200);align-items:flex-start}
+    .news-item:last-child{border-bottom:none}
+    .news-thumb{width:200px;min-width:200px;height:140px;object-fit:cover;border-radius:8px;background:var(--gray-200);flex-shrink:0}
+    .news-content{flex:1;min-width:0}
+    .news-content .news-title{font-size:17px;font-weight:700;color:var(--gray-900);margin-bottom:6px;line-height:1.4;cursor:pointer}
+    .news-content .news-title:hover{color:var(--green)}
+    .news-content .news-meta{font-size:13px;color:var(--gray-600);font-style:italic;margin-bottom:10px}
+    .news-content .news-excerpt{font-size:14px;color:var(--gray-600);line-height:1.75;margin-bottom:12px}
+    .news-content .read-more{color:var(--green);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s}
+    .news-content .read-more:hover{color:var(--green-dark)}
+    .news-content .read-more i{font-size:11px;transition:transform .2s}
+    .news-content .read-more:hover i{transform:translateX(4px)}
+    @media(max-width:767.98px){.news-item{flex-direction:column;gap:16px;padding:24px 0}.news-thumb{width:100%;min-width:0;height:200px}}
+
+    .pagination .page-link{border:1px solid var(--gray-200);color:var(--gray-800);font-weight:500;padding:8px 16px;border-radius:8px;margin:0 3px;transition:all .2s}
+    .pagination .page-link:hover{background:var(--green-light);color:var(--green-dark);border-color:var(--green)}
+    .pagination .page-item.active .page-link{background:var(--green);border-color:var(--green);color:#fff}
+
+    .modal-content{border:none;border-radius:16px}
+    .modal-header{border-bottom:1px solid var(--gray-200);padding:20px 28px}
+    .modal-body{padding:28px;font-size:15px;line-height:1.85;color:var(--gray-800)}
+    .modal-body img{max-width:100%;height:auto;border-radius:8px;margin:16px 0}
+    .modal-body h2{font-size:20px;margin:28px 0 12px}
+    .modal-body h3{font-size:17px;margin:24px 0 10px}
+    .modal-body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+    .modal-body table th,.modal-body table td{border:1px solid var(--gray-200);padding:10px 14px;text-align:left}
+    .modal-body table th{background:var(--gray-50);font-weight:600}
+    .modal-body ul,.modal-body ol{padding-left:20px}
+    .modal-body ul li,.modal-body ol li{margin-bottom:6px}
+
+    .footer{background:var(--gray-900);color:rgba(255,255,255,.65);font-size:13px}
+    .footer h5{color:#fff;font-size:15px;font-weight:700;margin-bottom:16px;padding-bottom:10px;position:relative}
+    .footer h5::after{content:"";position:absolute;bottom:0;left:0;width:28px;height:2px;background:var(--green)}
+    .footer .f-brand{font-size:20px;font-weight:800;color:#fff;margin-bottom:10px}.footer .f-brand span{color:var(--orange)}
+    .footer .f-desc{font-size:13px;line-height:1.8;max-width:300px}
+    .footer-links{list-style:none;padding:0;margin:0}.footer-links li{margin-bottom:9px}
+    .footer-links a{color:rgba(255,255,255,.55);font-size:13px;transition:color .2s}.footer-links a:hover{color:var(--green);padding-left:4px}
+    .footer .contact-info{list-style:none;padding:0;margin:0}
+    .footer .contact-info li{margin-bottom:10px;display:flex;align-items:flex-start;gap:10px;font-size:13px}
+    .footer .contact-info i{color:var(--green);font-size:15px;margin-top:2px}
+    .social-icons{display:flex;gap:10px;margin-top:14px}
+    .social-icons a{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-size:15px;transition:all .3s}
+    .social-icons a:hover{background:var(--green);border-color:var(--green);color:#fff}
+    .footer .f-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;margin-top:32px;font-size:12px;color:rgba(255,255,255,.35);text-align:center}
+    @media(max-width:767.98px){:root{--nav-height:60px}.page-header{padding:40px 14px 32px}}
+  </style>
+
+  <script>
+  function googleTranslateElementInit(){
+    new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,zh-CN,es,fr,de,ja,ko,pt,ar,ru',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:true},'google_translate_element');
+  }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<body>
+<nav class="navbar navbar-expand-lg fixed-top"><div class="container">
+<a class="navbar-brand" href="index.html"><img src="images/He97e017798fd4f2fa101557d0607aabfk.jpg" alt="Guoliang Packaging Logo" loading="eager"><span class="brand-sub d-none d-sm-inline">LAIZHOU GUOLIANG<br>PACKING PRODUCTS CO., LTD</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">About Us</a><ul class="dropdown-menu">
+<li><a class="dropdown-item" href="about-overview.html">Company Overview</a></li><li><a class="dropdown-item" href="about-history.html">Our History</a></li><li><a class="dropdown-item" href="about-values.html">Our Values</a></li><li><a class="dropdown-item" href="why-choose-us.html">Why Choose Us</a></li><li><a class="dropdown-item" href="faq.html">FAQ</a></li></ul></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Products</a><ul class="dropdown-menu">
+<li class="dropdown-submenu"><a class="dropdown-item" href="fruit-package.html">Fruit Packaging</a><ul class="dropdown-menu">
+<li><a class="dropdown-item" href="kraft-paper-fruit-tray.html">Kraft Paper Fruit Tray</a></li><li><a class="dropdown-item" href="pp-pet-fruit-tray.html">PP/PET Fruit Tray</a></li><li><a class="dropdown-item" href="biodegradable-foam-net.html">Biodegradable / EPE Foam Net</a></li><li><a class="dropdown-item" href="biodegradable-fruit-tray.html">Biodegradable Fruit Tray</a></li></ul></li>
+<li class="dropdown-submenu"><a class="dropdown-item" href="food-package.html">Food Packaging</a><ul class="dropdown-menu">
+<li><a class="dropdown-item" href="pp-pet-fresh-tray.html">PP/PET Fresh Tray</a></li><li><a class="dropdown-item" href="ps-foam-tray.html">PS Foam Tray</a></li><li><a class="dropdown-item" href="plastic-oyster-tray.html">Plastic Oyster Tray</a></li><li><a class="dropdown-item" href="hinged-lid-pet-container.html">Hinged Lid PET Container</a></li></ul></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="certificates.html">Certificates &amp; Exhibitions</a></li>
+<li class="nav-item"><a class="nav-link active" href="news.html">News</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li><li class="nav-item ms-3 ms-lg-4 d-flex align-items-center"><div id="google_translate_element"></div></li></ul></div></div></nav>
+<section class="page-header">
+    <div class="container">
+<h1>News Center</h1>
+<p class="sub">Latest Updates &amp; Industry Insights from Guoliang Packaging</p>
+</div></section>
+
+<section class="news-list py-5"><div class="container py-2">
+
+<!-- 1 -->
+<article class="news-item">
+  <img src="images/121-300x255.png" class="news-thumb" alt="Biodegradable fruit trays with compostable liners" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="1">The New Choice for Plastic-Free Shipping: Biodegradable Fruit Trays &amp; Customized Compostable Liners</h3>
+    <p class="news-meta">by admin on 2026-06-16</p>
+    <p class="news-excerpt">When fresh packaging is seeking a balance between "protection", "compliance", and "cost", our biodegradable fruit tray is officially launched —it is not only suitable for fresh categories such as strawberries and apples, but also has the differentiation advantages of "environmental protection + flexibility + cost adaptation"...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="1">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 2 -->
+<article class="news-item">
+  <img src="images/fecbc2f6-275x300.png" class="news-thumb" alt="Kraft paper tray quality control process" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="2">Strength Meets Sustainability: The 3-Stage Quality Control for Our Premium Kraft Paper Fruit Trays</h3>
+    <p class="news-meta">by admin on 2026-05-19</p>
+    <p class="news-excerpt">Our factory ensures top-quality paper fruit trays through strict three-stage QC. Pre-production: Raw Material Inspection —incoming paper rolls and sheets undergo thorough testing for thickness consistency, fiber purity, and compliance with food-grade standards...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="2">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 3 -->
+<article class="news-item">
+  <img src="images/8f079315-300x225.jpg" class="news-thumb" alt="Plastic fruit tray factory floor" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="3">From Raw Materials to Delivery: Unveiling Our Rigorous Quality Inspection System for Plastic Fruit Trays</h3>
+    <p class="news-meta">by admin on 2026-05-14</p>
+    <p class="news-excerpt">Packaging is not only a container, but also the "guardian angel" of the value of fruits. In the fresh food supply chain, improper packaging often causes considerable fruit damage and economic losses during transportation and storage...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="3">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 4 -->
+<article class="news-item">
+  <img src="images/dc58632d-133x300.jpg" class="news-thumb" alt="CHINAPLAS 2026 exhibition entrance" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="4">Empowering Innovation | Participation in the 38th China International Plastics &amp; Rubber Industry Exhibition in Shanghai</h3>
+    <p class="news-meta">by admin on 2026-04-27</p>
+    <p class="news-excerpt">We are delighted to announce that our company has successfully concluded our on-site exhibition at The 38th China International Plastics and Rubber Industries Exhibition (CHINAPLAS 2026) in Shanghai last week. This world-renowned industry event gathered top manufacturers...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="4">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 5 -->
+<article class="news-item">
+  <img src="images/241-300x224.jpg" class="news-thumb" alt="Kraft paper vs plastic tray comparison" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="5">The Ultimate Guide to Fruit Packaging: Choosing Between Kraft Paper and Plastic Trays</h3>
+    <p class="news-meta">by admin on 2026-04-17</p>
+    <p class="news-excerpt">In the fast-evolving world of fresh produce exports, packaging is no longer just a container —it's a critical factor in maintaining fruit quality, reducing waste, and meeting global sustainability standards. As a producer with 19 years of expertise...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="5">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 6 -->
+<article class="news-item">
+  <img src="images/f41fb190caabbc2f65864746237db7d7-300x300.jpg" class="news-thumb" alt="Colorful EPE and biodegradable foam nets" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="6">EPE Foam Net vs. Biodegradable Foam Net: Choosing the Right Protection for Your Products</h3>
+    <p class="news-meta">by admin on 2026-04-07</p>
+    <p class="news-excerpt">In the world of product packaging, protective netting plays a crucial role in preventing damage during shipping and handling. Two popular options are EPE (Expanded Polyethylene) foam nets and biodegradable foam nets. While both serve the same fundamental purpose...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="6">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 7 -->
+<article class="news-item">
+  <img src="images/29-300x300.jpg" class="news-thumb" alt="FOODEX JAPAN 2025 exhibition" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="7">FOODEX JAPAN 2025 Recap | Laizhou Guoliang Packing Shines in Tokyo!</h3>
+    <p class="news-meta">by admin on 2026-03-16</p>
+    <p class="news-excerpt">We're thrilled to wrap up a successful participation at FOODEX JAPAN, Japan's largest food industry exhibition! Over the past 4 days, our team at Laizhou Guoliang Packing Products Co., Ltd. welcomed hundreds of industry professionals...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="7">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 8 -->
+<article class="news-item">
+  <img src="images/13-300x300.png" class="news-thumb" alt="PS Foam Sushi Tray presentation" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="8">Why PS Foam Sushi Trays Are the Secret to Stunning, Fresh Sushi Presentations?</h3>
+    <p class="news-meta">by admin on 2026-03-10</p>
+    <p class="news-excerpt">For sushi lovers and restaurant owners alike, presentation and freshness are everything. But how do you keep your hand-rolled nigiri, delicate sashimi, and crispy temaki looking as good as they taste? The answer lies in a high-quality PS Foam Sushi Tray...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="8">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 9 -->
+<article class="news-item">
+  <img src="images/81ec5f58-300x223.jpg" class="news-thumb" alt="Kraft paper fruit tray with apples" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="9">Why Choose Kraft Paper Fruit Trays Over Pulp Molded Ones?</h3>
+    <p class="news-meta">by admin on 2026-02-05</p>
+    <p class="news-excerpt">Physical Protection: Tough &amp; impact-resistant —better cushioning than pulp molding, absorbs shocks to reduce fruit bruising. Puncture &amp; compression-resistant —dense surface avoids cracking/shedding, protecting soft fruits (strawberries, cherries)...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="9">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<!-- 10 -->
+<article class="news-item">
+  <img src="images/guoliang-.jpg" class="news-thumb" alt="Paper packaging as mainstream" loading="lazy">
+  <div class="news-content">
+    <h3 class="news-title" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="10">Paper Packaging Will Become Mainstream</h3>
+    <p class="news-meta">by admin on 2022-01-12</p>
+    <p class="news-excerpt">Fresh fruit is always popular with people all over the world, so different ways of packaging fruit come into being one after another. But most fruit packaging products in the current market are plastic products, lack of respect for environmental protection...</p>
+    <span class="read-more" data-bs-toggle="modal" data-bs-target="#newsModal" data-news="10">Read more <i class="bi bi-chevron-right"></i></span>
+  </div>
+</article>
+
+<nav class="pt-4" aria-label="News pagination">
+  <ul class="pagination justify-content-center">
+    <li class="page-item disabled"><a class="page-link" href="#" tabindex="-1"><i class="bi bi-chevron-left"></i></a></li>
+    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+  </ul>
+</nav>
+
+</div></section>
+
+<!-- ========== Hidden article templates for modal ========== -->
+<!-- 1 -->
+<div style="display:none" id="nb1"><p>When fresh packaging is seeking a balance between "protection", "compliance", and "cost", our <strong>biodegradable fruit tray</strong> is officially launched —it is not only suitable for fresh categories such as strawberries and apples, but also has the differentiation advantages of "environmental protection + flexibility + cost adaptation", becoming a new option outside of plastic fruit trays and kraft paper fruit trays.</p><h3>1. Common Requirements for Fruit Packaging</h3><p>For fruit and vegetable growers, distributors, and supermarkets, the core demand for packaging is always "protective products + efficiency + compliance + controllable costs": (1) Stable support for fruits is required to reduce transportation/display losses; (2) Flexibility to adapt to different categories and packaging scenarios; (3) Need to align with the increasingly stringent global trend of green packaging; (4) Need to find a reasonable balance between cost and quality. Our biodegradable fruit pads are designed as a "flexible solution" around these needs.</p><img src="images/121.png" alt="Biodegradable fruit tray" loading="lazy"><h3>2. Compared to Traditional Packaging: Differentiated Advantages</h3><p><strong>(1) More flexible adaptability of cost range</strong> —From the perspective of mainstream market prices: kraft paper fruit trays &gt; biodegradable fruit mats &gt; plastic fruit trays. Degradable fruit pads are in the "middle cost zone" —they have a cost advantage over kraft paper trays and can achieve the dual value of "environmental compliance + protection upgrade" with slightly higher investment than plastic slot trays.</p><p><strong>(2) Environmental attributes are more suitable for long-term compliance</strong> —Using biodegradable plant fibers as raw materials, in line with international environmental standards such as EU EN13432 and US ASTM D6400. It can meet the brand&rsquo;s green packaging upgrade needs while matching the environmental preferences of end consumers, avoiding potential risks of "plastic packaging use restrictions" in some regions.</p><p><strong>(3) Better protection and adaptability</strong> —Compared to plastic fruit trays: Its flexible material can better fit the shape of the fruit, cushioning collisions while avoiding scratching of the skin by hard materials. Compared to kraft paper fruit trays: It has better structural toughness, is less prone to deformation during multi-link turnover, and can be customized with different hole numbers (suitable for strawberries, apples, and other sizes) and sizes (suitable for various packaging containers).</p><p><strong>(4) Customization enhances brand added value</strong> —Supporting full dimensional customization of color, hole count, and size —it can not only match the brand&rsquo;s visual system, but also "accurately adapt" to the packaging needs of different categories.</p><img src="images/accio1.png" alt="Customized biodegradable trays" loading="lazy"><h3>3. Adaptation Scenario: Covering Multiple Links of the Fresh Food Industry Chain</h3><p><strong>Origin end:</strong> Use directly after harvesting to reduce losses from the field to storage; <strong>Logistics end:</strong> Customize hole patterns suitable for different fruits to improve batch turnover efficiency; <strong>Terminal end:</strong> Customize brand color pads to enhance the recognition and texture of shelf packaging.</p><img src="images/113.png" alt="Biodegradable fruit tray packaging" loading="lazy"><p>Plastic fruit trays and kraft paper fruit trays still have irreplaceable value in their respective costs and scenarios, and the launch of biodegradable fruit pads is a new option for fresh packaging that provides "moderate cost, environmental compliance, and flexible adaptation" —it is not only a protective pad for strawberries and apples, but also a "high cost-effective tool" for brands in upgrading green packaging.</p></div>
+<!-- 2 -->
+<div style="display:none" id="nb2"><p>Our factory ensures top-quality paper fruit trays through strict <strong>three-stage QC</strong>.</p><h3>Pre-production</h3><p><strong>Raw Material Inspection:</strong> Incoming paper rolls and sheets undergo thorough testing for thickness consistency, fiber purity, and compliance with food-grade standards. We reject any materials with uneven density or chemical residues that could compromise fruit safety.</p><p><strong>Mold Preparation:</strong> Molds are meticulously cleaned to remove dust and paper particles residues —ensuring tray surfaces remain smooth and free of indentations. Each mold is also calibrated for precision, with dimensions verified against specifications to ensure a perfect fit for target fruit types.</p><img src="images/fecbc2f6.png" alt="Raw material inspection" loading="lazy"><img src="images/6fd6e58f1.png" alt="Mold preparation" loading="lazy"><h3>In-production</h3><p><strong>Forming Accuracy Checks:</strong> Operators conduct on-site inspections to monitor thickness uniformity across each tray. Edges are scrutinized for smoothness —eliminating sharpness that might bruise delicate fruit.</p><p><strong>Process Parameter Control:</strong> Key variables such as heat, pressure, and forming time are continuously tracked and logged. Deviations from optimal settings trigger immediate adjustments, preventing batch defects and ensuring consistent tray rigidity.</p><p><strong>Sampling Testing:</strong> Random samples from each production run are subjected to moisture resistance tests and preliminary load tests to validate performance early in the process.</p><img src="images/cc7c8461.png" alt="Forming accuracy check" loading="lazy"><img src="images/eda4be63.png" alt="Process parameter control" loading="lazy"><h3>Post-production</h3><p><strong>Comprehensive Final Inspection:</strong> Every tray is checked for structural flaws —including cracks, burrs, or warping —that could compromise functionality. Load-bearing capacity is validated through standardized tests, simulating real-world stacking during transportation and storage.</p><p><strong>Packaging &amp; Traceability:</strong> Random unboxing inspections confirm that packaged trays remain undamaged and aligned with production standards. Each carton is affixed with a traceability label, linking to batch-specific data for full transparency.</p><img src="images/9f219572.png" alt="Final inspection" loading="lazy"><img src="images/8961ff83.png" alt="Packaging and traceability" loading="lazy"><h3>Sheet Material Storage Area</h3><img src="images/16861c31.png" alt="Storage area" loading="lazy"><p>Special dry and dust-proof storage area for paper rolls and sheets, with classified and orderly stacking to maintain material flatness and performance stability.</p><h3>Packing Stage</h3><img src="images/346b7cbb.png" alt="Packing stage" loading="lazy"><img src="images/870dc55e1.png" alt="Carton packing" loading="lazy"><p>All finished trays are packed in standard cartons with complete traceability labels. Only products passing all QC procedures are allowed for delivery, providing reliable protection for fruit packaging and transportation.</p><h3>Finished Goods Storage Area</h3><img src="images/f47b3d3e.png" alt="Finished goods storage" loading="lazy"><img src="images/00.png" alt="Carton packaging" loading="lazy"><p>Special ventilated and dry storage area for finished paper trays, with neat stacking and clear classification to ensure product quality and cleanliness before delivery.</p></div>
+<!-- 3 -->
+<div style="display:none" id="nb3"><p><strong>Packaging is not only a container, but also the "guardian angel" of the value of fruits.</strong></p><p>In the fresh food supply chain, improper packaging often causes considerable fruit damage and economic losses during transportation and storage. As a supplier who has been deeply involved in the industry for many years, we understand that the stability of every Fruit Tray is crucial to your business reputation.</p><h3>1. Strict Four Stage Inspection Process</h3><p><strong>Raw Material Inspection:</strong> We refuse to accept inferior materials. Each batch of plastic raw materials entering the warehouse must undergo color consistency testing and ensure that there are no impurities or odors. Only raw materials that meet food grade safety standards can enter the production line, eliminating secondary pollution from the source.</p><img src="images/8f079315.jpg" alt="Raw material inspection" loading="lazy"><p><strong>Real Time Monitoring of Sheet:</strong> During the extrusion stage, we strictly control the temperature and pressure to ensure uniform thickness and smoothness of the surface. This precision control can effectively avoid tray breakage caused by uneven force during subsequent packaging.</p><img src="images/13e698c0.png" alt="Sheet monitoring" loading="lazy"><img src="images/83d7cc0e1.png" alt="Sheet extrusion" loading="lazy"><p><strong>Mold Inspection:</strong> The mold is the soul of the product. We insist on cleaning up residual debris every shift to ensure that the mold surface is clean and free of residue. At the same time, we regularly conduct precise size measurements to ensure that each grid position can perfectly adapt to different varieties of fruits, achieving a "tailor-made" stability.</p><img src="images/2ed7dd8c.png" alt="Mold inspection" loading="lazy"><img src="images/ba9e2662.png" alt="Mold measurement" loading="lazy"><p><strong>Finished Product Inspection:</strong> All finished products must pass a full visual inspection (crack and burr prevention) and a load-bearing pressure test. Of particular note is our high and low temperature environment simulation test: by simulating the high temperature environment of summer transportation, we ensure that the pallets do not deform or crack under extreme conditions.</p><img src="images/dcb6f805.png" alt="Finished product inspection" loading="lazy"><img src="images/eb66bb71.png" alt="Load bearing test" loading="lazy"><h3>2. Specialized Warehousing and Traceability</h3><p><strong>Standardized warehousing:</strong> Our sheets and finished products have dedicated storage areas. Adopting classified placement and dust-proof and moisture-proof management to ensure that the physical properties of the products remain stable before they are released from the warehouse.</p><img src="images/5763a7c2.png" alt="Warehouse storage" loading="lazy"><img src="images/0f771fec.png" alt="Classified storage" loading="lazy"><p><strong>Full chain tracking:</strong> Each box of products contains a batch traceability source code. Through labels, we can accurately trace the specific production date, machine, and operator, making every delivery traceable.</p><img src="images/844cab29.jpg" alt="Batch traceability" loading="lazy"><img src="images/14f0b202.png" alt="Tracking label" loading="lazy"><p>Quality is the only cornerstone of long-term cooperation. Through this closed-loop system covering "raw materials, molds, processes, and packaging", we not only provide pallets, but also offer a commitment of immediate use upon arrival and worry free throughout the entire process.</p></div>
+<!-- 4 -->
+<div style="display:none" id="nb4"><p>We are delighted to announce that our company has successfully concluded our on-site exhibition at The 38th China International Plastics and Rubber Industries Exhibition (CHINAPLAS 2026) in Shanghai last week. This world-renowned industry event gathered top manufacturers, suppliers and professional buyers from across the globe.</p><img src="images/dc58632d.jpg" alt="CHINAPLAS 2026 exhibition" loading="lazy"><img src="images/54.jpg" alt="CHINAPLAS booth" loading="lazy"><h3>Premium EPE &amp; Biodegradable Foam Net</h3><p>1. Standard EPE foam net boast outstanding elasticity, superior shock absorption, pressure resistance and cushioning performance. They effectively protect products from collision, scratch and damage during storage and long-distance transportation. They are widely used for fruits, vegetables, glassware, hardware, crafts and fragile daily goods.</p><p>2. Our biodegradable foam net are developed to cater to global environmental protection and carbon neutrality trends. Made of eco-friendly, compostable raw materials, they can achieve natural degradation after use, leaving no harmful residue to the environment, while retaining the same excellent buffering and protective performance as traditional EPE nets.</p><p>3. All foam net products are available in abundant specifications, and fully support full personalized customization on diameter, length, thickness, density and softness to perfectly match your specific product packaging demands.</p><img src="images/30a591ac.jpg" alt="EPE foam net products" loading="lazy"><img src="images/0f3fb860.png" alt="Biodegradable foam net" loading="lazy"><h3>High-performance EPE &amp; Degradable Foam Sheet Rolls</h3><p>1. EPE foam sheet rolls feature uniform foaming structure, lightweight, high resilience, sound insulation, heat insulation and moisture-proof properties. They can be freely cut, laminated and processed, suitable for bulk packaging, lining filling, gap cushioning, and shockproof packaging for industrial parts.</p><p>2. The eco-friendly degradable foam sheet series inherits all advantages of traditional EPE sheets, while being fully compliant with global sustainable and environmental regulations. It is the perfect low-carbon replacement option to help brands achieve green packaging transformation.</p><p>3. We supply foam sheets in multiple sizes, thicknesses, widths and densities, and offer one-stop customized production service for special sizes, colors and functional upgrades.</p><img src="images/df9bf1eb.jpg" alt="Foam sheet rolls" loading="lazy"><img src="images/66.png" alt="Degradable foam sheets" loading="lazy"><h3>Customizable Production Equipment</h3><p>Besides finished packaging materials, we also provide matched foam production equipment. With a wide variety of machine models and powerful customized R&amp;D capacity, we can design and manufacture exclusive, high-efficiency production lines according to customers&rsquo; different output demands, product specifications and factory layout requirements.</p><img src="images/112.png" alt="Production equipment" loading="lazy"><img src="images/380076e2.png" alt="Custom machinery" loading="lazy"><h3>Exhibition Outcome &amp; Future Outlook</h3><p>During the exhibition, we held in-depth communications with numerous new and returning clients from home and abroad, shared insights into the latest development trend of the green foam packaging industry, and reached multiple intentional cooperation agreements. Moving forward, we will keep focusing on green innovation, strict quality control and customer-oriented customized services, and keep delivering more reliable, high-quality and sustainable packaging products and overall solutions for global customers.</p></div>
+<!-- 5 -->
+<div style="display:none" id="nb5"><p>In the fast-evolving world of fresh produce exports, packaging is no longer just a container —it&rsquo;s a critical factor in maintaining fruit quality, reducing waste, and meeting global sustainability standards. As a producer with 19 years of expertise, we are often asked: <strong>"Should I switch to paper trays, or stick with plastic?"</strong></p><p>The truth is, there is no one-size-fits-all answer. In this guide, we break down the pros and cons of both to help you make an informed decision.</p><h3>1. Sustainability &amp; Environmental Impact</h3><p><strong>Paper Trays:</strong> Clearly the winner in the "green" revolution. Made from renewable Kraft paper, these trays are <strong>100% biodegradable and compostable.</strong> For markets like Europe, where plastic bans are tightening, paper is the "gold standard" for eco-conscious branding.</p><p><strong>Plastic Trays (PP/PET):</strong> While often criticized, modern plastic trays are <strong>100% recyclable</strong>. They are highly efficient in a closed-loop recycling system and often have a lower carbon footprint during the manufacturing process due to less water usage compared to paper production.</p><img src="images/241.jpg" alt="Kraft paper tray" loading="lazy"><img src="images/PP.jpg" alt="Plastic tray" loading="lazy"><h3>2. Protection &amp; Durability in Transit</h3><p><strong>Paper Trays:</strong> Excellent for cushioning and preventing "vibration bruising." Their soft texture is gentle on the delicate skin of premium fruits.</p><p><strong>Plastic Trays:</strong> Best for high-impact protection. If your supply chain involves multiple handlings and long-haul trucking on rough roads, the impact resistance of PP/PET trays is unmatched in preventing physical damage to the inventory.</p><h3>3. Cost &amp; Logistics Efficiency</h3><p><strong>Plastic Trays:</strong> Generally more cost-effective for mass-market distribution. Their nestable design allows for high stacking density, significantly reducing ocean freight and warehousing costs.</p><p><strong>Paper Trays:</strong> Often carry a "premium" price tag. However, they can push up the retail prices of fruits because consumers consider paper packaged fruits to be "organic" and "high-end".</p><h3>Summary Table</h3><table><tr><th>Feature</th><th>Paper Trays</th><th>Plastic Trays</th></tr><tr><td>Sustainability</td><td>High (Compostable)</td><td>Medium (Recyclable)</td></tr><tr><td>Impact Resistance</td><td>Medium</td><td>High</td></tr><tr><td>Cost Efficiency</td><td>Premium</td><td>Competitive</td></tr><tr><td>Best For</td><td>Organic, Premium, Short-Medium Haul</td><td>Mass Market, Long-Haul, Cold Chain</td></tr></table><h3>The Guoliang Advantage</h3><p>At Laizhou Guoliang, we don&rsquo;t just sell trays; we provide <strong>packaging solutions</strong>. With over <strong>500 ready-made molds</strong> for plastic and 50 for paper, we help you balance environmental goals with economic reality. Whether you need the eco-prowess of Kraft paper for the EU market or the rugged reliability of PP/PET containers for cross-border logistics, we have the specialized tooling and 19 years of data to back your choice.</p></div>
+<!-- 6 -->
+<div style="display:none" id="nb6"><p>In the world of product packaging, protective netting plays a crucial role in preventing damage during shipping and handling. Two popular options are <strong>EPE (Expanded Polyethylene) foam nets</strong> and <strong>biodegradable foam nets</strong>. While both serve the same fundamental purpose, they differ significantly in their composition, environmental impact, and specific advantages.</p><h3>What is EPE Foam Net?</h3><p>EPE foam net is a non-crosslinked, closed-cell foam made from polyethylene resin. It&rsquo;s known for its lightweight nature, excellent cushioning properties, and resistance to water and chemicals. EPE foam nets are widely used to protect delicate items like fruits, vegetables, glass bottles, and electronic components.</p><img src="images/f41fb190caabbc2f65864746237db7d7.jpg" alt="EPE foam net" loading="lazy"><img src="images/EPE-Foam-Net.jpg" alt="EPE foam net products" loading="lazy"><h3>What is Biodegradable Foam Net?</h3><p>Biodegradable foam nets, as the name suggests, are designed to break down naturally over time, reducing their environmental impact. While offering similar protective qualities to EPE foam, their key advantage lies in their compostability and reduced reliance on fossil fuels.</p><img src="images/1103594b.jpg" alt="Biodegradable foam net" loading="lazy"><img src="images/112.jpg" alt="Biodegradable foam net products" loading="lazy"><h3>Key Differences</h3><table><tr><th>Feature</th><th>EPE Foam Net</th><th>Biodegradable Foam Net</th></tr><tr><td>Biodegradability</td><td>Non-biodegradable</td><td>Biodegradable/Compostable</td></tr><tr><td>Environmental Impact</td><td>Higher (plastic waste)</td><td>Lower (reduces plastic waste, renewable resources)</td></tr><tr><td>Cost</td><td>Generally lower</td><td>Generally higher</td></tr><tr><td>Recyclability</td><td>Can be recycled in some areas</td><td>Designed for composting</td></tr><tr><td>Durability</td><td>Good</td><td>Good</td></tr><tr><td>Water Resistance</td><td>Excellent</td><td>Generally good</td></tr></table><h3>Advantages of Biodegradable Foam Net</h3><ul><li><strong>Reduced Environmental Impact:</strong> The most significant benefit is the reduction of plastic waste. Biodegradable nets decompose naturally.</li><li><strong>Compostability:</strong> Many biodegradable foam nets are compostable, meaning they can be broken down into nutrient-rich soil.</li><li><strong>Positive Brand Image:</strong> Using eco-friendly packaging demonstrates a commitment to sustainability.</li><li><strong>Consumer Demand:</strong> Increasingly, consumers are actively seeking out products with sustainable packaging.</li></ul><h3>We Offer Both: EPE and Biodegradable Foam Nets</h3><p>Understanding that different businesses have varying priorities and budgets, we offer both EPE foam nets and biodegradable foam nets. We can customize size, dimensions, color options, and density for both types —tailored to your specific needs.</p></div>
+<!-- 7 -->
+<div style="display:none" id="nb7"><p>We&rsquo;re thrilled to wrap up a successful participation at FOODEX JAPAN, Japan&rsquo;s largest food industry exhibition!</p><p>Over the past 4 days, our team at Laizhou Guoliang Packing Products Co., Ltd. welcomed hundreds of industry professionals, food producers, and potential partners at Booth M7. We showcased our full range of sustainable food packaging solutions, sparking in-depth conversations about eco-friendly packaging trends and custom solutions.</p><img src="images/111.jpg" alt="FOODEX JAPAN 2025 booth" loading="lazy"><h3>Key Highlights</h3><ol><li>Engaged with global buyers from Japan, Southeast Asia, and beyond</li><li>Received strong interest in our customizable, recyclable packaging lines</li><li>Built valuable new connections and strengthened existing partnerships</li><li>Shared our vision for a greener, more sustainable food supply chain</li></ol><p>Thank you to everyone who visited our booth and shared insights with us! We&rsquo;re excited to turn these connections into meaningful collaborations and continue delivering innovative packaging solutions to the global market.</p><p>Stay tuned for more updates from Laizhou Guoliang Packing!</p></div>
+<!-- 8 -->
+<div style="display:none" id="nb8"><p>For sushi lovers and restaurant owners alike, presentation and freshness are everything. But how do you keep your hand-rolled nigiri, delicate sashimi, and crispy temaki looking as good as they taste, whether it&rsquo;s for dine-in or takeout? The answer lies in a high-quality PS Foam Sushi Tray.</p><img src="images/13.png" alt="PS Foam Sushi Tray" loading="lazy"><h3>Keep Sushi Fresh &amp; Secure with PS Foam Tray</h3><p>Our PS Foam Trays are engineered to lock in freshness and prevent leaks. The rigid, food-safe foam base cushions delicate sushi pieces, while the tight-fitting clear lid creates a protective barrier against air and moisture —so your salmon nigiri stays plump, and your hand rolls keep their shape, even during delivery. No more soggy rice or messy spills!</p><h3>Elevate Your Brand with Stylish Sushi Trays</h3><p>A beautiful Sushi Tray does more than hold food —it tells your brand&rsquo;s story. Our trays feature elegant gold and floral patterns that turn a simple takeout meal into a premium dining experience. The sleek black base makes vibrant sushi colors pop, while the decorative edges add a touch of sophistication that customers will notice and remember.</p><h3>Versatile for Every Sushi Business</h3><p>Whether you run a busy sushi bar, a cloud kitchen, or a pre-packaged meal service, our PS Foam Sushi Trays fit seamlessly into your workflow:</p><ul><li><strong>Takeout &amp; Delivery:</strong> Sturdy enough to withstand transit without bending or breaking.</li><li><strong>Dine-In:</strong> Polished enough to be placed directly on the table, no extra plating needed.</li><li><strong>Display:</strong> The clear lid showcases your sushi artistry, perfect for refrigerated cases.</li></ul><p>If you&rsquo;re tired of flimsy trays that ruin your hard work, it&rsquo;s time to switch to our premium PS Foam Sushi Trays. They&rsquo;re the small detail that makes a big difference in customer satisfaction and your bottom line.</p></div>
+<!-- 9 -->
+<div style="display:none" id="nb9"><h3>1. Physical Protection</h3><ul><li><strong>Tough &amp; impact-resistant:</strong> Better cushioning than pulp molding, absorbs shocks to reduce fruit bruising.</li><li><strong>Puncture &amp; compression-resistant:</strong> Dense surface avoids cracking/shedding, protecting soft fruits (strawberries, cherries).</li><li><strong>Stable load-bearing:</strong> Prevents stacking collapse, ideal for long-distance transport.</li><li><strong>Custom fit:</strong> Secures fruits to avoid shaking, perfect for irregular shapes (mangoes).</li><li><strong>Lightweight:</strong> 10�?% lighter than pulp trays, no extra pressure on fruits.</li></ul><h3>2. Preservation &amp; Humidity Control</h3><ul><li><strong>Balanced breathability:</strong> Uniform pores aid fruit respiration without over-drying; pulp&rsquo;s large pores cause moisture loss/rot.</li><li><strong>Moisture regulation:</strong> Absorbs condensation, prevents mold; pulp softens and breeds bacteria when wet.</li><li><strong>Cold-chain friendly:</strong> Moisture-proof kraft paper stays stable in low-temp, high-humidity environments.</li></ul><h3>3. Appearance Protection</h3><ul><li><strong>No chipping/fluff:</strong> Smooth surface avoids residue on fruits (grapes, blueberries); pulp sheds powder easily.</li><li><strong>Gentle on fruit:</strong> Smooth edges preserve peels and natural fruit powder (apples, blueberries).</li><li><strong>Odorless:</strong> Pure kraft paper has no chemical residues, preserves fruit&rsquo;s original taste.</li></ul><img src="images/81ec5f58.jpg" alt="Kraft paper fruit tray" loading="lazy"><h3>4. Food Safety</h3><ul><li><strong>Food-grade certified:</strong> FDA-approved, no fluorescent agents/heavy metals, safe for organic/high-end fruits.</li><li><strong>No secondary pollution:</strong> Simple production reduces chemical additives, ensuring fruit safety.</li></ul><h3>5. Cost-Effectiveness</h3><ul><li><strong>Simple production:</strong> Die-cutting/folding with low energy use.</li><li><strong>Cost cuts:</strong> Ready-made kraft paper cuts costs by 15�?% vs. pulp molding (no pulping/drying needed).</li></ul><h3>6. Brand Value</h3><ul><li><strong>Clear printing:</strong> Smooth surface showcases logos/traceability info perfectly.</li><li><strong>Premium texture:</strong> Elevates packaging grade, fitting high-end supermarkets and export markets.</li></ul><img src="images/3.jpg" alt="Kraft paper tray branding" loading="lazy"></div>
+<!-- 10 -->
+<div style="display:none" id="nb10"><p>Fresh fruit is always popular with people all over the world, so different ways of packaging fruit come into being one after another. But most fruit packaging products in the current market are plastic products, lack of respect for environmental protection. With the severe situation of environmental protection and the prohibition of plastics in various countries, our paper fruit tray will become the mainstream of fruit packaging products in the future.</p><img src="images/guoliang-.jpg" alt="Kraft paper fruit tray" loading="lazy"><h3>No Pollution Biodegradable Pure Wood Kraft Paper Fruit Tray</h3><p>Compared with the traditional plastic PP fruit tray, paper fruit tray is completely pollution-free. It is made of pure wood pulp paper, which is clean and environmentally friendly. All raw materials are legally sourced, not felled.</p><p>There are many other products on the market, such as composite pulp tray, but this kind of material can&rsquo;t compare with paper tray, because synthetic pulp tray is produced by a variety of other types of paper, mixed with regeneration recycle or used raw materials —it is more suitable for carton, etc., not entirely suitable for packing of fruit.</p><img src="images/guoliang-12.jpg" alt="Paper tray production" loading="lazy"><p>The production of paper fruit tray is completed by our independent research and development of production equipment, through printing, drying, molding, cutting and other links. Our paper fruit tray covers a wide range of sizes such as 30&times;40cm, 40&times;60cm, 41&times;33cm and can be used to pack a wide variety of fruits such as apples, pears, kiwis, avocados and more.</p><p>Our paper tray can be used not only to pack fruit, but also as a cushion. Our double layer paper tray has a good cushioning function, which can effectively prevent the extrusion between fruits, or the breaking of hard objects such as wine bottles.</p><img src="images/guoliang-3.jpg" alt="Paper tray packaging" loading="lazy"><p>Plastic waste pollution, especially the pollution caused by excessive consumption of plastic products, has aroused global concern. Faced with huge market demand, it is necessary to replace it with new environmentally friendly products. In view of the current situation, biodegradable materials and paper packaging materials are the best substitutes.</p></div>
+
+<!-- ========== News Detail Modal ========== -->
+<div class="modal fade" id="newsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer pt-5 pb-3"><div class="container"><div class="row g-4">
+<div class="col-lg-4 col-md-6"><div class="f-brand">Guoliang<span>Packaging</span></div><p class="f-desc">Laizhou Guoliang Packing Products Co., Ltd. &mdash; your trusted partner for fruit packaging solutions.</p><div class="social-icons"><a href="contact.html" title="WeChat"><i class="bi bi-wechat"></i></a><a href="contact.html" title="Email"><i class="bi bi-envelope-fill"></i></a><a href="contact.html" title="Phone"><i class="bi bi-telephone-fill"></i></a><a href="contact.html" title="Location"><i class="bi bi-geo-alt-fill"></i></a></div></div>
+<div class="col-lg-2 col-md-6"><h5>Quick Links</h5><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about-overview.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="service.html">Services</a></li><li><a href="news.html">News</a></li></ul></div>
+<div class="col-lg-3 col-md-6"><h5>Product Range</h5><ul class="footer-links"><li><a href="kraft-paper-fruit-tray.html">Kraft Paper Fruit Trays</a></li><li><a href="pp-pet-fruit-tray.html">Plastic Fruit Trays</a></li><li><a href="biodegradable-foam-net.html">Fruit Foam Net Sleeves</a></li><li><a href="biodegradable-fruit-tray.html">Biodegradable Strawberry Trays</a></li><li><a href="hinged-lid-pet-container.html">Foam / PET Sushi Boxes</a></li></ul></div>
+<div class="col-lg-3 col-md-6"><h5>Contact Us</h5><ul class="contact-info"><li><i class="bi bi-geo-alt-fill"></i><span>HUTOUYA INDUSTRIAL PARK LAIZHOU CITY SHANDONG CHINA</span></li><li><i class="bi bi-telephone-fill"></i><span>+86-0535-2371006</span></li><li><i class="bi bi-envelope-fill"></i><span>glbz003@gl-bz.com</span></li><li><i class="bi bi-clock-fill"></i><span>Mon &ndash; Sat, 8:00 AM &ndash; 6:00 PM (CST)</span></li></ul></div></div>
+<div class="f-bottom">&copy; 2025 Laizhou Guoliang Packing Products Co., Ltd. All rights reserved.</div></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* Mobile submenu toggle */
+!function(){var e=document.getElementById("nav");
+document.querySelectorAll(".dropdown-submenu > .dropdown-item").forEach(function(t){t.addEventListener("click",function(t){if(window.innerWidth<992){t.preventDefault();t.stopPropagation();var n=this.nextElementSibling;n&&n.classList.contains("dropdown-menu")&&n.classList.toggle("show")}})});
+document.querySelectorAll(".navbar .nav-link, .navbar .dropdown-item").forEach(function(t){t.addEventListener("click",function(){if(window.innerWidth<992&&e.classList.contains("show")){var t=bootstrap.Collapse.getInstance(e);t&&t.hide()}})})}();
+
+/* News modal —populate from hidden templates */
+document.getElementById("newsModal").addEventListener("show.bs.modal",function(e){
+  var id=e.relatedTarget.getAttribute("data-news");
+  var article=e.relatedTarget.closest(".news-item");
+  var title=article.querySelector(".news-title").textContent;
+  var tmpl=document.getElementById("nb"+id);
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalBody").innerHTML=tmpl.innerHTML;
+});
+
+/* Auto-open modal from URL parameter (?article=N) */
+!function(){
+  var m=location.search.match(/article=(\d+)/);
+  if(!m)return;
+  var id=m[1],tmpl=document.getElementById("nb"+id);
+  if(!tmpl)return;
+  var item=document.querySelector('.news-item:nth-of-type('+id+')');
+  var title=item?item.querySelector(".news-title").textContent:"News";
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalBody").innerHTML=tmpl.innerHTML;
+  new bootstrap.Modal(document.getElementById("newsModal")).show();
+}();
+</script>
+</body></html>

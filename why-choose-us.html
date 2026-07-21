@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Why Choose Guoliang Packaging - Food-grade materials, eco-friendly, custom solutions, fast delivery.">
+  <title>Why Choose Us - Guoliang Packaging</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* ========== Design Tokens ========== */
+    :root {
+      --green:        #2E8B57;
+      --green-dark:   #1F6B43;
+      --green-light:  #EAF5EE;
+      --orange:       #F28C28;
+      --orange-dark:  #D4781A;
+      --orange-light: #FFF7ED;
+      --gray-50:      #F9FAFB;
+      --gray-100:     #F3F4F6;
+      --gray-200:     #E5E7EB;
+      --gray-600:     #6B7280;
+      --gray-800:     #1F2937;
+      --gray-900:     #111827;
+      --nav-height:   88px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--gray-800);
+      line-height: 1.72;
+      padding-top: var(--nav-height);
+      background: #fff;
+    }
+    .goog-te-banner-frame{display:none!important}body{top:0!important}
+
+    h1, h2, h3, h4, h5, h6 { font-weight: 700; color: var(--gray-900); }
+    a { text-decoration: none; transition: color 0.2s, opacity 0.2s; }
+
+    /* ========== Navbar ========== */
+    .navbar {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      min-height: var(--nav-height);
+    }
+    .navbar-brand { display: flex; align-items: center; gap: 8px; }
+    .navbar-brand img {
+      height: 80px; width: auto;
+      mix-blend-mode: multiply;
+      background: transparent;
+    }
+    .navbar-brand .brand-sub {
+      font-size: 11px; font-weight: 600; color: var(--gray-600);
+      line-height: 1.3; max-width: 200px;
+    }
+    .navbar .nav-link {
+      color: var(--gray-800) !important; font-size: 14px; font-weight: 500;
+      padding: 8px 14px !important; transition: color 0.2s;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active { color: var(--green) !important; }
+    .navbar .dropdown-toggle.active { color: var(--green) !important; }
+
+    .dropdown-menu {
+      border: 1px solid var(--gray-200); border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 8px 0; margin-top: 6px;
+    }
+    .dropdown-item {
+      font-size: 14px; font-weight: 500; padding: 8px 20px;
+      color: var(--gray-800); transition: all 0.15s;
+    }
+    .dropdown-item:hover,
+    .dropdown-item.active {
+      background: var(--green-light); color: var(--green-dark);
+    }
+    .navbar-toggler { border: none; padding: 6px 10px; }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ========== Page Header ========== */
+    .page-header {
+      background: #F7F9F5;
+      text-align: center;
+      padding: 60px 20px 48px;
+      border-bottom: 1px solid var(--gray-200);
+      position: relative;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--orange));
+    }
+    .page-header h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800; color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+    .page-header .breadcrumb-nav {
+      font-size: 13px; color: var(--gray-600);
+    }
+    .page-header .breadcrumb-nav a { color: var(--green); }
+    .page-header .breadcrumb-nav a:hover { color: var(--green-dark); }
+
+    .advantage-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 32px 24px 24px;
+      height: 100%;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+    .advantage-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 26px rgba(0,0,0,0.08);
+    }
+    .adv-icon {
+      width: 60px; height: 60px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 28px; color: #fff;
+    }
+    .adv-icon.c1 { background: linear-gradient(135deg, #2E8B57, #1F6B43); }
+    .adv-icon.c2 { background: linear-gradient(135deg, #F28C28, #D4781A); }
+    .adv-icon.c3 { background: linear-gradient(135deg, #1E88E5, #1565C0); }
+    .adv-icon.c4 { background: linear-gradient(135deg, #8E24AA, #6A1B9A); }
+    .adv-icon.c5 { background: linear-gradient(135deg, #00897B, #00695C); }
+    .adv-icon.c6 { background: linear-gradient(135deg, #E53935, #C62828); }
+
+    .advantage-card h3 {
+      font-size: 17px; margin-bottom: 8px;
+    }
+    .advantage-card p {
+      font-size: 14px; color: var(--gray-600); line-height: 1.75;
+    }
+
+    /* ========== Footer ========== */
+    .footer {
+      background: var(--gray-900); color: rgba(255,255,255,0.65);
+      font-size: 13px;
+    }
+    .footer h5 {
+      color: #fff; font-size: 15px; font-weight: 700;
+      margin-bottom: 16px; padding-bottom: 10px; position: relative;
+    }
+    .footer h5::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 28px; height: 2px; background: var(--green);
+    }
+    .footer .f-brand { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .footer .f-brand span { color: var(--orange); }
+    .footer .f-desc { font-size: 13px; line-height: 1.8; max-width: 300px; }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 9px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.55); font-size: 13px; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--green); padding-left: 4px; }
+    .footer .contact-info { list-style: none; padding: 0; margin: 0; }
+    .footer .contact-info li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+    .footer .contact-info i { color: var(--green); font-size: 15px; margin-top: 2px; }
+    .social-icons { display: flex; gap: 10px; margin-top: 14px; }
+    .social-icons a {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55); font-size: 15px; transition: all 0.3s;
+    }
+    .social-icons a:hover { background: var(--green); border-color: var(--green); color: #fff; }
+    .footer .f-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 18px; margin-top: 32px;
+      font-size: 12px; color: rgba(255,255,255,0.35); text-align: center;
+    }
+
+    @media (max-width: 991.98px) {
+      .page-header { padding: 50px 16px 40px; }
+    }
+    @media (max-width: 767.98px) {
+      :root { --nav-height: 60px; }
+      .page-header { padding: 40px 14px 32px; }
+      .page-header h1 { font-size: 22px; }
+      .advantage-card { padding: 24px 18px 20px; }
+    }
+  </style>
+
+  <script>
+  function googleTranslateElementInit(){
+    new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,zh-CN,es,fr,de,ja,ko,pt,ar,ru',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:true},'google_translate_element');
+  }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<body>
+
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/He97e017798fd4f2fa101557d0607aabfk.jpg"
+             alt="Guoliang Packaging Logo" loading="eager">
+        <span class="brand-sub d-none d-sm-inline">LAIZHOU GUOLIANG<br>PACKING PRODUCTS CO., LTD</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              About Us
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about-overview.html">Company Overview</a></li>
+              <li><a class="dropdown-item" href="about-history.html">Our History</a></li>
+              <li><a class="dropdown-item" href="about-values.html">Our Values</a></li>
+              <li><a class="dropdown-item active" href="why-choose-us.html">Why Choose Us</a></li>
+              <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Products
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-submenu">
+                <a class="dropdown-item" href="fruit-package.html">Fruit Packaging</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="kraft-paper-fruit-tray.html">Kraft Paper Fruit Tray</a></li>
+                  <li><a class="dropdown-item" href="pp-pet-fruit-tray.html">PP/PET Fruit Tray</a></li>
+                  <li><a class="dropdown-item" href="biodegradable-foam-net.html">Biodegradable / EPE Foam Net</a></li>
+                  <li><a class="dropdown-item" href="biodegradable-fruit-tray.html">Biodegradable Fruit Tray</a></li>
+                </ul>
+              </li>
+              <li class="dropdown-submenu">
+                <a class="dropdown-item" href="food-package.html">Food Packaging</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="pp-pet-fresh-tray.html">PP/PET Fresh Tray</a></li>
+                  <li><a class="dropdown-item" href="ps-foam-tray.html">PS Foam Tray</a></li>
+                  <li><a class="dropdown-item" href="plastic-oyster-tray.html">Plastic Oyster Tray</a></li>
+                  <li><a class="dropdown-item" href="hinged-lid-pet-container.html">Hinged Lid PET Container</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="certificates.html">Certificates &amp; Exhibitions</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li><li class="nav-item ms-3 ms-lg-4 d-flex align-items-center"><div id="google_translate_element"></div></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== Page Header ========== -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Why Choose Guoliang Packaging</h1>
+      <div class="breadcrumb-nav">
+        <a href="index.html">Home</a> &rsaquo; About Us &rsaquo; <span>Why Choose Us</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="advantage-card">
+            <div class="adv-icon c1">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h3>Food-Grade Materials</h3>
+            <p>
+              All our products are manufactured using materials that comply with international
+              food contact safety standards, ensuring your produce stays fresh and uncontaminated
+              throughout the supply chain.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="advantage-card">
+            <div class="adv-icon c2">
+              <i class="bi bi-tree"></i>
+            </div>
+            <h3>Eco-Friendly &amp; Biodegradable</h3>
+            <p>
+              Our kraft paper trays are fully biodegradable, naturally decomposing without
+              harmful residue. We are committed to reducing plastic waste and supporting
+              sustainable agriculture.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="advantage-card">
+            <div class="adv-icon c3">
+              <i class="bi bi-bounding-box-circles"></i>
+            </div>
+            <h3>Precision Sizing</h3>
+            <p>
+              We develop our own molds in-house, ensuring every tray perfectly fits specific
+              fruit varieties &mdash; from apples and kiwis to cherries and strawberries &mdash;
+              minimising movement and damage during transport.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="advantage-card">
+            <div class="adv-icon c4">
+              <i class="bi bi-life-preserver"></i>
+            </div>
+            <h3>Cushion &amp; Shock Protection</h3>
+            <p>
+              Our foam net sleeves offer superior elasticity and impact absorption, effectively
+              reducing bruising and spoilage caused by vibration and compression during
+              long-distance shipping.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="advantage-card">
+            <div class="adv-icon c5">
+              <i class="bi bi-truck"></i>
+            </div>
+            <h3>Fast Delivery</h3>
+            <p>
+              With standardized production lines and ample inventory, we respond to orders
+              promptly. Most standard products ship within agreed lead times, keeping your
+              supply chain moving without delays.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="advantage-card">
+            <div class="adv-icon c6">
+              <i class="bi bi-palette"></i>
+            </div>
+            <h3>Customization Services</h3>
+            <p>
+              We support full customization including size, color, thickness, and logo printing.
+              Whether you need branded packaging or a unique tray design, our team can bring
+              your vision to life.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="f-brand">Guoliang<span>Packaging</span></div>
+          <p class="f-desc">
+            Laizhou Guoliang Packing Products Co., Ltd. &mdash; your trusted partner for fruit
+            packaging solutions. Food-grade materials, precision manufacturing, and a commitment
+            to sustainability.
+          </p>
+          <div class="social-icons">
+            <a href="contact.html" title="WeChat"><i class="bi bi-wechat"></i></a>
+            <a href="#" title="Email"><i class="bi bi-envelope-fill"></i></a>
+            <a href="#" title="Phone"><i class="bi bi-telephone-fill"></i></a>
+            <a href="#" title="Location"><i class="bi bi-geo-alt-fill"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-overview.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="news.html">News</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Product Range</h5>
+          <ul class="footer-links">
+            <li><a href="kraft-paper-fruit-tray.html">Kraft Paper Fruit Trays</a></li>
+            <li><a href="pp-pet-fruit-tray.html">Plastic Fruit Trays</a></li>
+            <li><a href="biodegradable-foam-net.html">Fruit Foam Net Sleeves</a></li>
+            <li><a href="biodegradable-fruit-tray.html">Biodegradable Strawberry Trays</a></li>
+            <li><a href="hinged-lid-pet-container.html">Foam / PET Sushi Boxes</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Contact Us</h5>
+          <ul class="contact-info">
+            <li>
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>HUTOUYA INDUSTRIAL PARK LAIZHOU CITY SHANDONG CHINA</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone-fill"></i>
+              <span>+86-0535-2371006</span>
+            </li>
+            <li>
+              <i class="bi bi-envelope-fill"></i>
+              <span>glbz003@gl-bz.com</span>
+            </li>
+            <li>
+              <i class="bi bi-clock-fill"></i>
+              <span>Mon &ndash; Sat, 8:00 AM &ndash; 6:00 PM (CST)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="f-bottom">
+        &copy; 2025 Laizhou Guoliang Packing Products Co., Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var navCollapse = document.getElementById('nav');
+      
+      document.querySelectorAll('.dropdown-submenu > .dropdown-item').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (window.innerWidth < 992) {
+            e.preventDefault();
+            e.stopPropagation();
+            var subMenu = this.nextElementSibling;
+            if (subMenu && subMenu.classList.contains('dropdown-menu')) {
+              subMenu.classList.toggle('show');
+            }
+          }
+        });
+      });
+      document.querySelectorAll('.navbar .nav-link, .navbar .dropdown-item').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth < 992 && navCollapse.classList.contains('show')) {
+            var bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+            if (bsCollapse) bsCollapse.hide();
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
